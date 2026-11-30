@@ -14,8 +14,8 @@ const NAV_LINKS = [
 function resolveInitialTheme() {
   if (typeof window === 'undefined') return 'light'
 
-  const stored = window.localStorage.getItem(THEME_STORAGE_KEY)
-  if (stored === 'light' || stored === 'dark') return stored
+  const initialTheme = document.documentElement.dataset.theme
+  if (initialTheme === 'light' || initialTheme === 'dark') return initialTheme
 
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
@@ -64,7 +64,11 @@ export default function Header() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     document.documentElement.classList.toggle('dark', theme === 'dark')
-    window.localStorage.setItem(THEME_STORAGE_KEY, theme)
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme)
+    } catch {
+      // The theme still works for this visit when storage is unavailable.
+    }
   }, [theme])
 
   function toggleTheme() {

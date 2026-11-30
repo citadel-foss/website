@@ -5,7 +5,12 @@
     <script>
       // Apply the saved/system theme before first paint to avoid a color flash.
       (function () {
-        var saved = window.localStorage.getItem('openswap-theme')
+        var saved
+        try {
+          saved = window.localStorage.getItem('openswap-theme')
+        } catch {
+          // Some browsers block access to site storage.
+        }
         var theme = saved === 'light' || saved === 'dark'
           ? saved
           : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
